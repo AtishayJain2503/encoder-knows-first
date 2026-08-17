@@ -1,0 +1,146 @@
+\documentclass{article}
+
+\usepackage[dblblindworkshop]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}       % images
+\usepackage{amsmath}        % math
+\usepackage{wrapfig}
+
+\title{Grokking Dynamical Equations: Extracting Robust Physical Laws via Internal Representation Probing}
+
+\workshoptitle{AI for Science / World Models in Physical AI}
+
+\author{%
+  Anonymous Authors\\
+  Affiliation\\
+  \texttt{email@example.com} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Symbolic regression methods for discovering dynamical equations often fail catastrophically in the presence of measurement noise. We hypothesize that Neural Ordinary Differential Equations (Neural ODEs) inherently "grok" the underlying physical laws during training, learning representations that are far cleaner than their output trajectories suggest. In this work, we demonstrate that by fitting a simple linear probe to the hidden activations of a trained Neural ODE using finite-difference derivative estimates, we can extract symbolic equations with unprecedented robustness. Across four diverse physical systems, our method outperforms direct symbolic regression (SINDy) by up to 56.5$\times$ under 10\% noise. Furthermore, we show that these representations exhibit phase-space extrapolation capabilities that the end-to-end network lacks. Finally, we introduce an unsupervised spectral entropy stopping criterion ($\tilde{H}$) that detects grokking dynamically, saving up to 60\% of training compute while maintaining near-oracle extraction quality.
+\end{abstract}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/hero_concept.jpg}
+  \caption{Conceptual Overview: Noisy, chaotic trajectory data (left) enters the Neural ODE. During training, the network transitions from memorization to grokking, distilling the noisy inputs into a clean, smooth, low-dimensional mathematical manifold in its hidden layers (center). Probing this manifold yields highly robust, sparse governing equations (right).}
+  \label{fig:hero}
+\end{figure}
+
+\section{Introduction}
+
+The discovery of governing physical equations from observational data is a cornerstone of scientific machine learning. Approaches like the Sparse Identification of Nonlinear Dynamical Systems (SINDy) \cite{brunton2016discovering} and PySR \cite{cranmer2020discovering} excel at symbolic regression when data is clean. However, real-world data is inherently noisy. Because these methods fundamentally depend on numerical differentiation (e.g., finite differences) to generate target values, measurement noise rapidly amplifies, causing the sparse regression to select spurious terms and fail catastrophically.
+
+Conversely, deep learning models, particularly Neural Ordinary Differential Equations (Neural ODEs) \cite{chen2018neural}, seamlessly interpolate noisy time-series data. Given an initial state $z(t_0)$, the network computes the state at time $T$ via the integral of a parameterized vector field:
+\begin{equation}
+    z(T) = z(t_0) + \int_{t_0}^T f_\theta(z(t), t) dt
+\end{equation}
+While Neural ODEs are robust to noise, they are notoriously opaque. It remains highly non-trivial to extract explicit, interpretable physical laws from their millions of parameters.
+
+Recently, the phenomenon of ``grokking'' has been observed in deep learning \cite{power2022grokking, nanda2022progress}, where networks initially memorize training data before abruptly generalizing by learning a structured internal representation. In this work, we investigate whether grokking occurs when Neural ODEs learn continuous dynamical systems. We hypothesize that the hidden layers of Neural ODEs grok the true, noise-free vector fields of the underlying system, even when trained on highly noisy trajectory data.
+
+By probing the internal representations of Neural ODEs, we bypass the noisy output derivatives and extract sparse symbolic equations that are up to 56.5$\times$ more robust to noise than baseline methods, entirely avoiding the need for analytical equations.
+
+\section{Background and Related Work}
+
+\textbf{Symbolic Equation Discovery.} Data-driven discovery of governing equations relies on regression over a library of candidate functions $\Theta(X)$. SINDy \cite{brunton2016discovering} identifies the active terms in a dynamical system by solving the following sparse regression problem:
+\begin{equation}
+    \xi = \arg\min_{\xi} \|\dot{X} - \Theta(X)\xi\|_2^2 + \alpha \|\xi\|_0
+\end{equation}
+where $\xi$ is a sparse coefficient vector. Because the $L_0$ norm is NP-hard, it is typically relaxed using sequentially thresholded least squares (STLSQ). Extensions like Autoencoder-SINDy \cite{champion2019data} attempt to learn coordinate transformations simultaneously, but they typically still rely on finite differences for the target $\dot{X}$, which degrades rapidly with noise.
+
+\textbf{Grokking and Mechanistic Interpretability.} Grokking \cite{power2022grokking} describes the delayed generalization of neural networks long after achieving perfect training accuracy. Recent work \cite{liu2022towards} attributes this to the learning of structured representations. We extend this concept from discrete algorithmic tasks to continuous physical systems, demonstrating that Neural ODE representations organically grok physical laws.
+
+\section{Methodology}
+
+\subsection{Architecture and Training}
+We model dynamical systems of the form $\dot{x} = f(x)$ using a Neural ODE where the vector field is parameterized by a Multi-Layer Perceptron (MLP) with $\tanh$ activations. The network parameters $\theta$ are updated to minimize trajectory Mean Squared Error (MSE) using the adjoint sensitivity method \cite{chen2018neural}, where the adjoint state $a(t) = \partial L / \partial z(t)$ satisfies:
+\begin{equation}
+    \frac{da(t)}{dt} = -a(t)^T \frac{\partial f_\theta(z(t), t)}{\partial z}
+\end{equation}
+
+\subsection{Extraction via Representation Probing}
+Instead of applying symbolic regression to the network's output $\dot{x}_{pred}$, we probe the internal representations. Let $\Phi(X) \in \mathbb{R}^{N \times D_{hidden}}$ be the activations of the penultimate hidden layer evaluated over the state trajectory points $X$. We fit a linear probe $W_{probe} \in \mathbb{R}^{D_{hidden} \times D_{state}}$ using ridge regression:
+\begin{equation}
+    W_{probe} = \arg\min_W \|\Phi(X)W - \dot{X}_{FD}\|_F^2 + \lambda \|W\|_F^2
+\end{equation}
+where $\dot{X}_{FD}$ are central finite-difference estimates of the derivatives computed directly from the noisy training trajectories: $\dot{x}_{FD, i} = (x_{i+1} - x_{i-1}) / (2\Delta t)$. Crucially, this requires no access to the true analytical equations during fitting. We then apply sparse regression (SINDy) to the smoothed, grokked vector field $\dot{X}_{probe} = \Phi(X)W_{probe}$.
+
+\subsection{Unsupervised Stopping Criterion ($\tilde{H}$)}
+To identify the exact moment grokking occurs without a validation set, we track the spectral entropy $\tilde{H}$ of the hidden representation. We compute the covariance matrix $\Sigma = \frac{1}{N}\Phi(X)^T \Phi(X)$, calculate its eigenvalues $\lambda_i$, and normalize them as $\tilde{\lambda}_i = \lambda_i / \sum_j \lambda_j$. The spectral entropy is then:
+\begin{equation}
+    \tilde{H} = - \sum_{i=1}^{D_{hidden}} \tilde{\lambda}_i \log \tilde{\lambda}_i
+\end{equation}
+As the network transitions from memorization to structured generalization, the representation collapses onto a lower-dimensional manifold, causing a sharp drop in $\tilde{H}$. We use this relative drop to trigger early stopping.
+
+\section{Experiments and Results}
+
+We evaluate our method on four canonical dynamical systems: Lorenz, Duffing, Van der Pol, and Simple Harmonic Oscillator (SHO). All experiments are run across 5 random seeds to ensure statistical significance.
+
+\subsection{Noise Robustness}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_noise_robustness.pdf}
+  \caption{Coefficient NMSE vs. Noise Level. Probing the Neural ODE representations (blue) dramatically outperforms applying SINDy to the network output (red) or Direct SINDy (yellow) as noise increases.}
+  \label{fig:noise_robustness}
+\end{figure}
+
+As shown in Figure~\ref{fig:noise_robustness}, our probe-based extraction maintains near-perfect coefficient recovery (Normalized Mean Squared Error) even under 10\% measurement noise. At 10\% noise, our method achieves a 56.5$\times$ improvement over Direct SINDy on the Duffing system, and a 12.7$\times$ improvement on the chaotic Lorenz system. The network's output derivatives degrade rapidly, confirming that the physical laws are grokked cleanly in the hidden layers.
+
+\subsection{Phase-Space Extrapolation}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_cross_system_comparison.pdf}
+  \caption{Cross-system comparison of exact support recovery (F1 Score) and trajectory Normalized MSE. The probe consistently recovers the correct terms and extrapolates well beyond the training domain.}
+  \label{fig:cross_system}
+\end{figure}
+
+Grokking implies learning the true underlying rules rather than local interpolation. We evaluated Out-of-Distribution (OOD) extrapolation by integrating trajectories from initial conditions up to 5$\times$ outside the training domain radius. Figure~\ref{fig:cross_system} shows that the equations extracted from the probe maintain low trajectory error globally, whereas the end-to-end Neural ODE diverges exponentially outside the training distribution. The representation has grokked the global invariant structure.
+
+\subsection{Mechanisms of Grokking: Layer Inversion}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig3_layer_ablation.pdf}
+  \caption{Layer Ablation Analysis. The first layer acts as a direct coordinate chart early in training, while the deep layers compress the manifold upon convergence.}
+  \label{fig:layer_ablation}
+\end{figure}
+
+To understand where the physical laws are stored, we performed layer ablation (Figure~\ref{fig:layer_ablation}). Early in training, the first layer dominates, acting as a direct coordinate chart. Upon convergence, a ``layer inversion'' occurs: the deepest layer (Layer 2) achieves the lowest coefficient NMSE. This suggests the network progressively compresses the dynamics into a lower-dimensional manifold.
+
+\subsection{Efficiency via Spectral Entropy Stopping}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig4_grokking_dynamics.pdf}
+  \caption{Grokking Dynamics and the $\tilde{H}$ Stopping Criterion. The sharp drop in Spectral Entropy perfectly coincides with the collapse of the Probe NMSE, signaling that the network has grokked the equations.}
+  \label{fig:grokking_dynamics}
+\end{figure}
+
+Figure~\ref{fig:grokking_dynamics} illustrates the training dynamics. The coefficient error remains high long after the training loss has plateaued, characteristic of grokking. By monitoring the unsupervised spectral entropy $\tilde{H}$, we can halt training immediately after the representation collapses. This criterion yields up to a 60\% compute savings (for the Lorenz system at 1\% noise) while maintaining near-oracle extraction quality.
+
+\section{Conclusion and Limitations}
+
+We demonstrated that Neural ODEs grok the physical laws of continuous dynamical systems in their internal representations. By applying a linear probe to these representations, we extract symbolic equations with exceptional noise robustness and phase-space extrapolation capabilities. Our unsupervised spectral entropy criterion provides a practical mechanism to halt training precisely when grokking occurs.
+
+\textbf{Limitations:} The linear probe relies on the assumption that the network uses Tanh or similarly smooth activations. While the method perfectly captures polynomial dynamics, future work should evaluate its efficacy on causal mechanisms involving rational or transcendental functions.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

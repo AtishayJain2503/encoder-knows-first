@@ -1,0 +1,6 @@
+- `[/]` Create `paper_draft/` directory and copy template files.
+- `[x]` Copy figures into the draft folder.
+- `[x]` Write `main.tex` based on the approved narrative and experimental results.
+- `[x]` Write `references.bib` with citations (SINDy, Neural ODEs, PySR, Grokking, etc.).
+- `[x]` Create a `.zip` file of the `paper_draft/` folder for easy upload to Overleaf.
+- `[x]` Generate a walkthrough artifact with Overleaf instructions.
