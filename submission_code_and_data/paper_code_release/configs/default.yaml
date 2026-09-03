@@ -1,0 +1,42 @@
+# Training
+training:
+  n_steps: 50000
+  lr: 1e-3
+  weight_decay: 1e-3
+  grad_clip: 1.0
+  integrator: dopri5
+  atol: 1e-7
+  rtol: 1e-5
+
+# Model
+model:
+  hidden_dim: 64
+  n_layers: 3
+  activation: tanh
+
+# Data
+data:
+  n_train: 10
+  n_monitor: 20
+  n_eval: 100
+  n_grid: 1000
+  data_integrator: rk4
+
+# Monitoring
+monitoring:
+  log_every: 500
+  checkpoint_every: 5000
+  ood_n_trajs: 20   # use monitor set, not full eval set
+
+# Extraction
+extraction:
+  poly_degree: 3
+  sindy_threshold: 0.1
+  sindy_alpha: 1e-5
+
+# Systems available
+systems:
+  - lorenz
+  - duffing
+  - van_der_pol
+  - sho
