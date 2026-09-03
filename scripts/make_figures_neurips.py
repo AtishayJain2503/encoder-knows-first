@@ -647,7 +647,7 @@ def plot_noise_robustness(
     ax1.set_yscale('log')
     ax1.set_ylabel(r'Coefficient NMSE $\frac{\|\hat{\Xi} - \Xi^*\|_F^2}{\|\Xi^*\|_F^2}$ (Lower is Better)')
     ax1.set_xlabel('Measurement Noise Level')
-    ax1.set_title('(a) Equation Discovery Error vs Noise', fontsize=11, fontweight='bold', pad=8)
+    ax1.set_title('(a)', fontsize=11, fontweight='bold', pad=8)
     ax1.set_xticks(indices)
     ax1.set_xticklabels(noise_labels)
     ax1.set_ylim(1e-5, 2.0)
@@ -655,19 +655,21 @@ def plot_noise_robustness(
     ax1.grid(True, which='minor', axis='y', linestyle=':', alpha=0.4, zorder=0)
     ax1.legend(loc='upper left', framealpha=0.92)
 
-    # Annotate Probe Advantage on 10% Noise
-    ax1.annotate(r'$\mathbf{10\times\text{--}180\times}$' + '\nlower error',
-                 xy=(indices[-1] + bar_width/2, 6e-4),
-                 xytext=(indices[-1] - 0.2, 1e-2),
+    # Annotate Probe Advantage vs Output at LOW noise (the significant regime).
+    # (Prior "10x-180x" label removed: it overstated the 10% case, where the
+    #  probe-vs-output gap is only ~1.4x and not significant after FDR.)
+    ax1.annotate(r'$\mathbf{12.7\times}$ lower error' + '\n' + r'vs. output ($p_{\mathrm{FDR}}\!<\!0.001$)',
+                 xy=(indices[0] + bar_width, 4.1e-4),
+                 xytext=(indices[0] + 0.05, 4e-2),
                  arrowprops=dict(arrowstyle='->', lw=1.0, color='#08306B'),
                  fontsize=8.5, fontweight='bold', color='#08306B',
-                 ha='center', va='bottom',
+                 ha='left', va='bottom',
                  bbox=dict(boxstyle='round,pad=0.2', facecolor='#EBF5FB', edgecolor='#1F78B4', lw=0.8))
 
     # Panel B Formatting (F1 Score)
     ax2.set_ylabel(r'Support Recovery $F_1$ Score (Higher is Better)')
     ax2.set_xlabel('Measurement Noise Level')
-    ax2.set_title('(b) Discovered Sparsity Pattern $F_1$', fontsize=11, fontweight='bold', pad=8)
+    ax2.set_title('(b)', fontsize=11, fontweight='bold', pad=8)
     ax2.set_xticks(indices)
     ax2.set_xticklabels(noise_labels)
     ax2.set_ylim(0.0, 1.08)
@@ -860,7 +862,7 @@ def plot_cross_system_generalization(
     ax1.set_yscale('log')
     ax1.set_ylabel(r'Equation NMSE $\frac{\|\hat{\Xi} - \Xi^*\|_F^2}{\|\Xi^*\|_F^2}$ (Log Scale)')
     ax1.set_xlabel('Dynamical System')
-    ax1.set_title('(a) Cross-System Equation Accuracy', fontsize=11, fontweight='bold', pad=8)
+    ax1.set_title('(a)', fontsize=11, fontweight='bold', pad=8)
     ax1.set_xticks(indices)
     ax1.set_xticklabels([SYSTEM_DISPLAY_NAMES.get(s, s.title()) for s in systems])
     ax1.set_ylim(1e-7, 2.0)
@@ -871,7 +873,7 @@ def plot_cross_system_generalization(
     # Panel B Formatting
     ax2.set_ylabel(r'Support Recovery $F_1$ Score')
     ax2.set_xlabel('Dynamical System')
-    ax2.set_title('(b) Symbolic Support Identification', fontsize=11, fontweight='bold', pad=8)
+    ax2.set_title('(b)', fontsize=11, fontweight='bold', pad=8)
     ax2.set_xticks(indices)
     ax2.set_xticklabels([SYSTEM_DISPLAY_NAMES.get(s, s.title()) for s in systems])
     ax2.set_ylim(0.0, 1.08)
@@ -1116,9 +1118,11 @@ def plot_layer_ablation(
 
     if len(steps) > 0:
         last_step = steps[-1]
-        ax2.annotate('Deep layer reaches $R^2 > 0.996$',
-                     xy=(last_step, 0.996),
-                     xytext=(max(0, last_step - 18000), 0.92),
+        # Corrected annotation: the shallow layer becomes the best coordinate
+        # chart at convergence (see panel (a)); the deep layer is never best.
+        ax2.annotate('Layer inversion: shallow\nlayer best at convergence (a)',
+                     xy=(last_step, 0.998),
+                     xytext=(max(0, last_step - 24000), 0.905),
                      arrowprops=dict(arrowstyle='->', lw=1.0, color='#08306B'),
                      fontsize=8.5, fontweight='bold', color='#08306B',
                      bbox=dict(boxstyle='round,pad=0.2', facecolor='#EBF5FB', edgecolor='#1F78B4', lw=0.8))
@@ -1331,7 +1335,7 @@ def plot_grokking_dynamics(
     ax1.set_ylim(0.26, 0.42)
     ax1.set_xlim(0, 50000)
 
-    ax2.set_ylabel(r'Derivative Fit $R^2$ Score (OOD Generalization)',
+    ax2.set_ylabel(r'Derivative Fit $R^2$ Score',
                    color=c_probe, fontsize=10.5, fontweight='bold')
     ax2.tick_params(axis='y', labelcolor=c_probe)
     ax2.set_ylim(0.70, 1.015)
@@ -1359,8 +1363,6 @@ def plot_grokking_dynamics(
     labels.insert(0, 'Grokking Transition Window')
 
     ax1.legend(lines_to_combine, labels, loc='lower left', framealpha=0.92, fontsize=8.5)
-    ax1.set_title('Grokking Dynamics: Latent Dimensionality Collapse Enables Symbolic Recovery',
-                  fontsize=11.5, fontweight='bold', pad=10)
 
     plt.tight_layout()
     saved = export_figure(fig, output_path, dpi=dpi, formats=formats)

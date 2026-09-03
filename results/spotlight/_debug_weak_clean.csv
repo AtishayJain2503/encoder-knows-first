@@ -1,0 +1,4 @@
+system,noise,method,n,nmse_mean,nmse_std,f1_mean,f1_std
+lorenz,0.0,weak,1,5.508565013993269e-09,0.0,1.0,0.0
+lorenz,0.0,direct,1,0.00030308353616678463,0.0,1.0,0.0
+lorenz,0.0,probe,1,0.00039973044602808875,0.0,1.0,0.0

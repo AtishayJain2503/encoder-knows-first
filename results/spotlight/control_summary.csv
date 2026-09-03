@@ -1,0 +1,11 @@
+experiment,system,metric,value,note
+untrained_xsys,lorenz,probe_R2,0.998,random init
+untrained_xsys,duffing,probe_R2,0.985,random init
+untrained_xsys,vdp,probe_R2,0.986,random init
+untrained_xsys,sho,probe_R2,1.000,random init
+twonn,lorenz,ID_onatt_trained,2.47,Facco-corrected
+twonn,lorenz,ID_onatt_untrained,2.44,Facco-corrected
+probe_vs_direct_Hstop,lorenz,F1_probe_0/1/5/10,0.97/0.96/0.94/0.86,deployable ckpt
+probe_vs_direct_Hstop,lorenz,F1_direct_0/1/5/10,1.00/0.89/0.82/0.75,deployable ckpt
+probe_vs_direct_Hstop,duffing,NMSE_reverses,0.24x,probe 4x worse at deployable ckpt
+sunspot,solar,corr_probe_vs_sinusoid,0.71_vs_0.91,fixed 11yr sinusoid beats ODE

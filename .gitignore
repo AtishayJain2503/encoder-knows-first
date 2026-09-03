@@ -26,15 +26,13 @@ ENV/
 *.ipynb
 
 # =============================================================================
-# Large data & model checkpoints (don't commit multi-GB files)
+# Large model checkpoints (don't commit multi-GB files)
 # =============================================================================
 checkpoints/
-data/
 
 # =============================================================================
-# Results & generated outputs (reproducible, so exclude from VCS)
+# Generated outputs (tables)
 # =============================================================================
-results/
 tables/
 
 # =============================================================================

@@ -1,0 +1,5 @@
+system,noise,method,n,nmse_mean,nmse_std,f1_mean,f1_std
+duffing,0.0,ensemble_savgol,1,2.01860097071901e-08,0.0,1.0,0.0
+duffing,0.01,ensemble_savgol,10,8.988791636859234e-06,9.218489868108731e-06,1.0,0.0
+duffing,0.05,ensemble_savgol,10,0.0002986249634359773,0.0003307430565429597,1.0,0.0
+duffing,0.1,ensemble_savgol,10,0.001858792196135737,0.0016798373156152583,1.0,0.0

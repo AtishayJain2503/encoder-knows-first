@@ -1,0 +1,446 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_steps": 20000,
+    "tau": 12,
+    "embed_dim": 3,
+    "dt": 0.01,
+    "degrees": [
+      2,
+      3
+    ],
+    "threshold": 0.02,
+    "train_len": 8000,
+    "n_eval": 6,
+    "eval_len": 400,
+    "transient": 2000,
+    "use_adjoint": true,
+    "out_dir": "results/e1",
+    "ckpt_dir": "checkpoints/e1"
+  },
+  "true_corr_dim": 1.780677739373203,
+  "true_x_std": 7.804401874542236,
+  "lyap_steps": 110,
+  "by_degree": {
+    "2": {
+      "1000": {
+        "out_fc_h1L": [
+          0.7009318604358413,
+          0.01191846983988067,
+          3
+        ],
+        "prb_fc_h1L": [
+          0.5408665857161931,
+          0.0024875621065797364,
+          3
+        ],
+        "out_corr_dim": [
+          1.5545100365532352,
+          0.015007749768029988,
+          2
+        ],
+        "prb_corr_dim": [
+          2.0811916234470442,
+          0.013780238311306807,
+          3
+        ],
+        "out_acf_corr": [
+          0.40605542208029755,
+          0.12777679420472632,
+          2
+        ],
+        "prb_acf_corr": [
+          0.29577266018405557,
+          0.04312535195029253,
+          3
+        ]
+      },
+      "2000": {
+        "out_fc_h1L": [
+          0.5927115966721113,
+          0.013700759705425215,
+          3
+        ],
+        "prb_fc_h1L": [
+          0.5184987156438244,
+          0.011002567936626295,
+          3
+        ],
+        "out_corr_dim": [
+          2.049747661695275,
+          0.19592453309646443,
+          3
+        ],
+        "prb_corr_dim": [
+          1.7237072441626264,
+          0.03564068080854195,
+          3
+        ],
+        "out_acf_corr": [
+          0.49201490777059087,
+          0.21571501187481687,
+          3
+        ],
+        "prb_acf_corr": [
+          0.23606093934657782,
+          0.0040807003000979955,
+          3
+        ]
+      },
+      "4000": {
+        "out_fc_h1L": [
+          0.5552772684500091,
+          0.06330933779088026,
+          3
+        ],
+        "prb_fc_h1L": [
+          0.5183487856498709,
+          0.01020066891357751,
+          3
+        ],
+        "out_corr_dim": [
+          1.525276587550943,
+          0.32171290616229814,
+          3
+        ],
+        "prb_corr_dim": [
+          1.7428816709279247,
+          0.02994979931258838,
+          3
+        ],
+        "out_acf_corr": [
+          0.5763338703508746,
+          0.2445284442055447,
+          3
+        ],
+        "prb_acf_corr": [
+          0.23609045922387198,
+          0.004069645005397037,
+          3
+        ]
+      },
+      "8000": {
+        "out_fc_h1L": [
+          0.556896321308133,
+          0.04913356083971696,
+          3
+        ],
+        "prb_fc_h1L": [
+          0.5142528349573494,
+          0.005291206188185595,
+          3
+        ],
+        "out_corr_dim": [
+          1.472652262842626,
+          0.6042136198760132,
+          3
+        ],
+        "prb_corr_dim": [
+          1.8813147452115466,
+          0.1662252967733863,
+          3
+        ],
+        "out_acf_corr": [
+          0.2730115518785102,
+          0.030333234479192894,
+          3
+        ],
+        "prb_acf_corr": [
+          0.2451484583130337,
+          0.008478584668376156,
+          3
+        ]
+      },
+      "15000": {
+        "out_fc_h1L": [
+          0.7033607552536285,
+          0.201546071510711,
+          3
+        ],
+        "prb_fc_h1L": [
+          0.5579259322569745,
+          0.06086029670843586,
+          3
+        ],
+        "out_corr_dim": [
+          1.2369998464735934,
+          0.5956460237440698,
+          2
+        ],
+        "prb_corr_dim": [
+          1.8616833351514153,
+          0.2786376491297233,
+          3
+        ],
+        "out_acf_corr": [
+          0.2939537659715047,
+          0.05163600532515257,
+          2
+        ],
+        "prb_acf_corr": [
+          0.3171388204181464,
+          0.09258505047755193,
+          3
+        ]
+      },
+      "19999": {
+        "out_fc_h1L": [
+          0.5018823855179506,
+          0.029517491641210654,
+          3
+        ],
+        "prb_fc_h1L": [
+          0.5202456327177617,
+          0.00993412771749792,
+          3
+        ],
+        "out_corr_dim": [
+          1.4081131519329733,
+          0.38779971176526895,
+          2
+        ],
+        "prb_corr_dim": [
+          1.8896316427751207,
+          0.19644892729107097,
+          3
+        ],
+        "out_acf_corr": [
+          0.2539569951097701,
+          0.030236572425414124,
+          2
+        ],
+        "prb_acf_corr": [
+          0.242296493325702,
+          0.011563298351264953,
+          3
+        ]
+      }
+    },
+    "3": {
+      "1000": {
+        "out_fc_h1L": [
+          0.8123451055315853,
+          0.6924632546609397,
+          3
+        ],
+        "prb_fc_h1L": [
+          1.053990067823558,
+          0.05019003347701188,
+          3
+        ],
+        "out_corr_dim": [
+          1.4284639563409511,
+          0.42097896865414663,
+          2
+        ],
+        "prb_corr_dim": [
+          NaN,
+          NaN,
+          0
+        ],
+        "out_acf_corr": [
+          0.23818503692846674,
+          0.01295349852746605,
+          2
+        ],
+        "prb_acf_corr": [
+          NaN,
+          NaN,
+          0
+        ]
+      },
+      "2000": {
+        "out_fc_h1L": [
+          0.46660119531204197,
+          0.07920699570692852,
+          3
+        ],
+        "prb_fc_h1L": [
+          0.7224658088292623,
+          0.24231733829987817,
+          3
+        ],
+        "out_corr_dim": [
+          1.0096668166243914,
+          0.0,
+          1
+        ],
+        "prb_corr_dim": [
+          NaN,
+          NaN,
+          0
+        ],
+        "out_acf_corr": [
+          0.09800445212173246,
+          0.0,
+          1
+        ],
+        "prb_acf_corr": [
+          NaN,
+          NaN,
+          0
+        ]
+      },
+      "4000": {
+        "out_fc_h1L": [
+          0.5043764736006777,
+          0.11078242715455225,
+          2
+        ],
+        "prb_fc_h1L": [
+          0.9435712535776237,
+          0.313519483638818,
+          3
+        ],
+        "out_corr_dim": [
+          1.4149035068629712,
+          0.0,
+          1
+        ],
+        "prb_corr_dim": [
+          NaN,
+          NaN,
+          0
+        ],
+        "out_acf_corr": [
+          0.7892368962357473,
+          0.0,
+          1
+        ],
+        "prb_acf_corr": [
+          NaN,
+          NaN,
+          0
+        ]
+      },
+      "8000": {
+        "out_fc_h1L": [
+          NaN,
+          NaN,
+          0
+        ],
+        "prb_fc_h1L": [
+          0.9430625468296258,
+          0.21313101253441105,
+          3
+        ],
+        "out_corr_dim": [
+          NaN,
+          NaN,
+          0
+        ],
+        "prb_corr_dim": [
+          1.828213214643734,
+          0.0,
+          1
+        ],
+        "out_acf_corr": [
+          NaN,
+          NaN,
+          0
+        ],
+        "prb_acf_corr": [
+          0.91073312404177,
+          0.0,
+          1
+        ]
+      },
+      "15000": {
+        "out_fc_h1L": [
+          0.7347299046780442,
+          0.39238596555258054,
+          2
+        ],
+        "prb_fc_h1L": [
+          26.12286065373127,
+          35.56262558233799,
+          3
+        ],
+        "out_corr_dim": [
+          NaN,
+          NaN,
+          0
+        ],
+        "prb_corr_dim": [
+          NaN,
+          NaN,
+          0
+        ],
+        "out_acf_corr": [
+          NaN,
+          NaN,
+          0
+        ],
+        "prb_acf_corr": [
+          NaN,
+          NaN,
+          0
+        ]
+      },
+      "19999": {
+        "out_fc_h1L": [
+          0.46559048956831983,
+          0.37873540834300934,
+          2
+        ],
+        "prb_fc_h1L": [
+          1.0223601575114538,
+          0.6192433445057548,
+          3
+        ],
+        "out_corr_dim": [
+          NaN,
+          NaN,
+          0
+        ],
+        "prb_corr_dim": [
+          NaN,
+          NaN,
+          0
+        ],
+        "out_acf_corr": [
+          NaN,
+          NaN,
+          0
+        ],
+        "prb_acf_corr": [
+          NaN,
+          NaN,
+          0
+        ]
+      }
+    }
+  },
+  "degree2_headtohead": {
+    "note": "primary library=degree2 (Lorenz is quadratic; degree3 forward-sim unstable for both readouts)",
+    "forecast_nmse_1lyap_mean": {
+      "OUTPUT": 0.602,
+      "PROBE": 0.528
+    },
+    "forecast_nmse_2lyap_mean": {
+      "OUTPUT": 2.571,
+      "PROBE": 1.53
+    },
+    "frac_bounded_attractor": {
+      "OUTPUT": 0.833,
+      "PROBE": 1.0
+    },
+    "corr_dim_mean_true1.78": {
+      "OUTPUT": 1.569,
+      "PROBE": 1.863
+    },
+    "attr_xstd_mean_true7.80": {
+      "OUTPUT": 5.755,
+      "PROBE": 4.005
+    },
+    "frac_correct_amplitude": {
+      "OUTPUT": 0.133,
+      "PROBE": 0.278
+    }
+  },
+  "verdict": "PARTIAL POSITIVE. Latent Neural ODE on a 3D delay embedding of x(t) alone recovers Lorenz-LIKE dynamics at degree-2 SINDy (forecast NMSE ~0.5 at 1 Lyapunov time, below the chaotic decorrelation floor ~1.5-2). The PROBE readout beats/matches OUTPUT and does so EARLIER in training: better+lower-variance forecast, bounded chaotic attractor in 18/18 configs with correct two-lobe topology and D2~1.8~true, whereas OUTPUT usually collapses to a near fixed-point (x_std~0) or diverges. CAVEAT: probe attractor amplitude is compressed (~2-5 vs true 7.8), so reconstruction is topological/qualitative, not quantitatively exact; degree-3 library is unstable for both; ACF proxy weak."
+}

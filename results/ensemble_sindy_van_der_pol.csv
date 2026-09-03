@@ -1,0 +1,5 @@
+system,noise,method,n,nmse_mean,nmse_std,f1_mean,f1_std
+van_der_pol,0.0,ensemble_savgol,1,1.0718924986425771e-06,0.0,1.0,0.0
+van_der_pol,0.01,ensemble_savgol,10,4.239132872370703e-06,3.3146844605769143e-06,1.0,0.0
+van_der_pol,0.05,ensemble_savgol,10,0.00011583252071041639,6.748585214048084e-05,1.0,0.0
+van_der_pol,0.1,ensemble_savgol,10,0.0009880524044647329,0.0006831621370388492,1.0,0.0
